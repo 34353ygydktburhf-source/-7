@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدينة الألعاب - أكاديمية البطل إياد</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="main-container">
+        <nav class="navbar" style="grid-area: header;">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-crown"></i>
+                    <span>أكاديمية البطل <span class="highlight-name">إياد</span></span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                    <a href="subjects.html"><i class="fas fa-map"></i> خريطة المواد</a>
+                    <a href="games.html" class="active"><i class="fas fa-gamepad"></i> مدينة الألعاب</a>
+                    <a href="achievements.html"><i class="fas fa-trophy"></i> الأوسمة</a>
+                    <a href="shop.html" class="nav-item box-lift"><i class="fas fa-store"></i> المتجر</a>
+                </div>
+                <div class="user-info">
+                    <span class="points" id="points-display"><img src="assets/img/gold-coin.png"
+                            style="width: 25px; vertical-align: middle; margin-left: 5px;">٠ عملة</span>
+                    <span class="level" id="level-display">المستوى ١</span>
+                </div>
+            </div>
+        </nav>
+
+        <main style="grid-area: main; padding: 2rem;">
+            <h1 style="text-align: center; margin-bottom: 3rem;">مدينة الألعاب التعليمية</h1>
+
+            <div class="games-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: var(--arabic-color); border-bottom: 4px solid #16a085;">
+                        <i class="fas fa-fish"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>صيد الحروف</h3>
+                        <p>اصطد الحروف لتكوين الكلمات الصحيحة.</p>
+                        <button class="start-btn" onclick="startGame('letterFishing')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: var(--math-color); border-bottom: 4px solid #f39c12;">
+                        <i class="fas fa-shopping-basket"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>المتجر الصغير</h3>
+                        <p>تسوق واجمع ثمن المشتريات بدقة.</p>
+                        <button class="start-btn" onclick="startGame('mathMarket')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: var(--science-color); border-bottom: 4px solid #27ae60;">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>مملكة الحيوان</h3>
+                        <p>صنف الحيوانات حسب بيئتها وغذائها.</p>
+                        <button class="start-btn" onclick="startGame('animalClass')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: var(--english-color); border-bottom: 4px solid #c0392b;">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>Word Memory</h3>
+                        <p>Find matching cards to learn English words.</p>
+                        <button class="start-btn" onclick="startGame('englishMemory')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: var(--islamic-color); border-bottom: 4px solid #8e44ad;">
+                        <i class="fas fa-mosque"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>أركان الإسلام</h3>
+                        <p>رتب أركان الإسلام الخمسة بالترتيب الصحيح.</p>
+                        <button class="start-btn" onclick="startGame('islamicPillars')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: var(--social-color); border-bottom: 4px solid #2c3e50;">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>خريطة الوطن</h3>
+                        <p>تعرف على معالم وطننا العربي الجميل.</p>
+                        <button class="start-btn" onclick="startGame('socialMap')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: var(--arabic-color); border-bottom: 4px solid #16a085;">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>سريع الحروف</h3>
+                        <p>تحدي السرعة في معاني الكلمات العربية.</p>
+                        <button class="start-btn" onclick="startGame('arabicSprint')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: var(--math-color); border-bottom: 4px solid #f39c12;">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>فرقعة الأرقام</h3>
+                        <p>فرقع البالونات الصحيحة في أسرع وقت.</p>
+                        <button class="start-btn" onclick="startGame('mathPop')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: var(--science-color); border-bottom: 4px solid #27ae60;">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>مختبر الألوان</h3>
+                        <p>اكتشف سر مزج الألوان في مختبرنا العجيب.</p>
+                        <button class="start-btn" onclick="startGame('scienceLab')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: var(--arabic-color); border-bottom: 4px solid #16a085;">
+                        <i class="fas fa-burst"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>فرقعة الحروف</h3>
+                        <p>فرقع البالونات التي تحمل الحروف المطلوبة!</p>
+                        <button class="start-btn" onclick="startGame('arabicPop')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: var(--islamic-color); border-bottom: 4px solid #8e44ad;">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>تاريخنا العظيم</h3>
+                        <p>رحلة معرفية في قصص وتاريخ الإسلام.</p>
+                        <button class="start-btn" onclick="startGame('islamicHistory')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #9b59b6; border-bottom: 4px solid #8e44ad;">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>المرسم الصغير</h3>
+                        <p>أطلق العنان لخيالك وارسم لوحاتك الجميلة.</p>
+                        <button class="start-btn" onclick="startGame('drawingBoard')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #81c784; border-bottom: 4px solid #2e7d32;">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>مستكشف الحيوانات</h3>
+                        <p>تعرف على الحيوانات من أصواتها وظلالها.</p>
+                        <button class="start-btn" onclick="startGame('animalDiscovery')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #fdd835; border-bottom: 4px solid #f9a825;">
+                        <i class="fas fa-spell-check" style="color: #333;"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>بطل الإملاء 🐝</h3>
+                        <p>رتب الحروف السحرية لتكوين الكلمات الإنجليزية.</p>
+                        <button class="start-btn" onclick="startGame('spellingBee')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #f1c40f; border-bottom: 4px solid #f39c12;">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>انطلاق الصاروخ</h3>
+                        <p>جاوب بسرعة لتطلق الصاروخ للقمر!</p>
+                        <button class="start-btn" onclick="startGame('mathRocket')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #3498db; border-bottom: 4px solid #2980b9;">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>البحث عن الكلمات</h3>
+                        <p>ابحث عن الكلمات الإنجليزية المخفية.</p>
+                        <button class="start-btn" onclick="startGame('wordSearch')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #FF7043; border-bottom: 4px solid #D84315;">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>وقت القافية 🎶</h3>
+                        <p>تحدى القافية باللغة الإنجليزية!</p>
+                        <button class="start-btn" onclick="startGame('rhymeTime')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #4DB6AC; border-bottom: 4px solid #00796B;">
+                        <i class="fas fa-subway"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>قطار الجمل 🚄</h3>
+                        <p>رتب الكلمات لبناء جمل إنجليزية صحيحة.</p>
+                        <button class="start-btn" onclick="startGame('sentenceTrain')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #e67e22; border-bottom: 4px solid #d35400;">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>لغز القصة</h3>
+                        <p>رتب الجمل لتكوين حكاية مفيدة.</p>
+                        <button class="start-btn" onclick="startGame('storyPuzzle')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #9b59b6; border-bottom: 4px solid #8e44ad;">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>مستكشف الفضاء</h3>
+                        <p>ابحث عن الكواكب واجمع العينات.</p>
+                        <button class="start-btn" onclick="startGame('planetExplorer')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <!-- INNOVATION GAMES -->
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #1abc9c; border-bottom: 4px solid #16a085;">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>الميزان الذكي</h3>
+                        <p>وازن المعادلات بقوانين الفيزياء!</p>
+                        <button class="start-btn" onclick="startGame('quantumBalancer')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #34495e; border-bottom: 4px solid #2c3e50;">
+                        <i class="fas fa-assistive-listening-systems"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>كهف الصدى</h3>
+                        <p>استخدم سمعك لتحديد مكان الخفاش!</p>
+                        <button class="start-btn" onclick="startGame('echoCavern')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #e91e63; border-bottom: 4px solid #c2185b;">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>المجهر العجيب</h3>
+                        <p>اكتشف ما تحت العدسة بالتقريب والتركيز.</p>
+                        <button class="start-btn" onclick="startGame('microscopeMystery')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #000; color: #fff; border-bottom: 4px solid #333;">
+                        <i class="fas fa-pen-nib"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>تدفق الحبر</h3>
+                        <p>ارسم الحروف العربية بحبر سائل.</p>
+                        <button class="start-btn" onclick="startGame('inkFlow')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #607d8b; border-bottom: 4px solid #455a64;">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>المبرمج الصغير</h3>
+                        <p>برمج الروبوت ليصل للهدف!</p>
+                        <button class="start-btn" onclick="startGame('botCoder')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #ff5252; border-bottom: 4px solid #d32f2f;">
+                        <i class="fas fa-theater-masks"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>مرآة المشاعر</h3>
+                        <p>تعلم الذكاء العاطفي والمشاعر.</p>
+                        <button class="start-btn" onclick="startGame('emotionMirror')">العـب الآن</button>
+                    </div>
+                </div>
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #8e44ad; border-bottom: 4px solid #6c3483;">
+                        <i class="fas fa-hands-bubbles"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>خطوات الوضوء</h3>
+                        <p>رتب خطوات الوضوء الصحيحة.</p>
+                        <button class="start-btn" onclick="startGame('wuduSteps')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #8e44ad; border-bottom: 4px solid #6c3483;">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>بستان الأخلاق</h3>
+                        <p>ميز بين التصرف الصحيح والخاطئ.</p>
+                        <button class="start-btn" onclick="startGame('mannersSort')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #e67e22; border-bottom: 4px solid #d35400;">
+                        <i class="fas fa-user-doctor"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>أبطال المجتمع</h3>
+                        <p>من يساعدنا في الحياة اليومية؟</p>
+                        <button class="start-btn" onclick="startGame('communityHelpers')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #e67e22; border-bottom: 4px solid #d35400;">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>أعلام الدول</h3>
+                        <p>طابق العلم مع الدولة الصحيحة.</p>
+                        <button class="start-btn" onclick="startGame('flagMatch')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #3498db; border-bottom: 4px solid #2980b9;">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>متاهة الأرقام</h3>
+                        <p>حل المسائل لتخرج من المتاهة.</p>
+                        <button class="start-btn" onclick="startGame('mathMaze')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #3498db; border-bottom: 4px solid #2980b9;">
+                        <i class="fas fa-shapes"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>صائد الأشكال</h3>
+                        <p>اعثر على الأشكال الهندسية المطلوبة.</p>
+                        <button class="start-btn" onclick="startGame('shapeHunter')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #3498db; border-bottom: 4px solid #2980b9;">
+                        <i class="fas fa-sort-numeric-down"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>ترتيب الأعداد</h3>
+                        <p>رتب الأعداد من الأصغر للأكبر.</p>
+                        <button class="start-btn" onclick="startGame('numberSort')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #16a085; border-bottom: 4px solid #117a65;">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>حديقة الحروف</h3>
+                        <p>اسقِ الزهرة بالحرف المناسب.</p>
+                        <button class="start-btn" onclick="startGame('letterGarden')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #16a085; border-bottom: 4px solid #117a65;">
+                        <i class="fas fa-cubes-stacked"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>باني الكلمات</h3>
+                        <p>ركب الحروف لتكون الكلمة.</p>
+                        <button class="start-btn" onclick="startGame('arabicWordBuilder')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #16a085; border-bottom: 4px solid #117a65;">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>الشمس والقمر</h3>
+                        <p>اللام الشمسية واللام القمرية.</p>
+                        <button class="start-btn" onclick="startGame('sunMoon')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #27ae60; border-bottom: 4px solid #2ead5b;">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>راصد الجو</h3>
+                        <p>اختر الملابس المناسبة للطقس.</p>
+                        <button class="start-btn" onclick="startGame('weatherWatcher')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #27ae60; border-bottom: 4px solid #2ead5b;">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>سلسلة الغذاء</h3>
+                        <p>رتب الحيوانات في السلسلة.</p>
+                        <button class="start-btn" onclick="startGame('foodChain')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #27ae60; border-bottom: 4px solid #2ead5b;">
+                        <i class="fas fa-magnet"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>قوة المغناطيس</h3>
+                        <p>اجذب المواد المعدنية فقط!</p>
+                        <button class="start-btn" onclick="startGame('magnetMania')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #fdd835; border-bottom: 4px solid #f9a825;">
+                        <i class="fas fa-keyboard" style="color: #333;"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>Word Builder</h3>
+                        <p>Build the word from letters.</p>
+                        <button class="start-btn" onclick="startGame('englishWordBuilder')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #fdd835; border-bottom: 4px solid #f9a825;">
+                        <i class="fas fa-basket-shopping" style="color: #333;"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>Capital Catch</h3>
+                        <p>Catch the UPPERCASE letters!</p>
+                        <button class="start-btn" onclick="startGame('capitalCatch')">العـب الآن</button>
+                    </div>
+                </div>
+
+                <div class="game-card box-lift">
+                    <div class="game-thumb" style="background: #3f51b5; border-bottom: 4px solid #303f9f;">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3>الليل والنهار</h3>
+                        <p>صنف الأنشطة حسب وقتها المناسب.</p>
+                        <button class="start-btn" onclick="startGame('dayNight')">العـب الآن</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer"
+            style="padding: 6rem 5% 3rem; background: #fff; border-top: 1px solid #eee; margin-top: 5rem; position: relative; overflow: hidden;">
+            <div class="footer-decoration"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));">
+            </div>
+
+            <div class="footer-content"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; margin-bottom: 4rem; direction: rtl; text-align: right; position: relative; z-index: 2;">
+
+                <div class="footer-brand">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div class="organic-frame"
+                            style="width: 60px; height: 60px; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 style="color: var(--primary); margin: 0; font-size: 2.2rem; font-weight: 900;">أكاديمية إياد
+                        </h3>
+                    </div>
+                    <p style="color: #666; font-size: 1.2rem; line-height: 1.8; max-width: 400px;">بوابة إياد السحرية
+                        للتعلم والمرح. حيث تتحول الأحلام إلى مهارات واللعب إلى تفوق.</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <a href="#" class="box-lift"
+                            style="width: 45px; height: 45px; border-radius: 12px; background: #f0f7ff; color: #007bff; display: flex; align-items: center; justify-content: center; text-decoration: none;"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="box-lift"
+                            style="width: 45px; height: 45px; border-radius: 12px; background: #fff0f0; color: #ff0000; display: flex; align-items: center; justify-content: center; text-decoration: none;"><i
+                                class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-nav-groups" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <h4
+                            style="margin-bottom: 2rem; font-size: 1.3rem; color: #333; position: relative; padding-right: 1.5rem;">
+                            <span
+                                style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 8px; height: 8px; background: var(--accent); border-radius: 50%;"></span>
+                            استكشف
+                        </h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 1.2rem;"><a href="index.html" class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">الرئيسية</a></li>
+                            <li style="margin-bottom: 1.2rem;"><a href="subjects.html" class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">المواد الدراسية</a>
+                            </li>
+                            <li style="margin-bottom: 1.2rem;"><a href="games.html" class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">مدينة الألعاب</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4
+                            style="margin-bottom: 2rem; font-size: 1.3rem; color: #333; position: relative; padding-right: 1.5rem;">
+                            <span
+                                style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 8px; height: 8px; background: var(--secondary); border-radius: 50%;"></span>
+                            الإنجازات
+                        </h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 1.2rem;"><a href="achievements.html"
+                                    class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">قاعة الأبطال</a></li>
+                            <li style="margin-bottom: 1.2rem;"><a href="shop.html" class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">متجر الكنوز</a></li>
+                            <li style="margin-bottom: 1.2rem;"><a href="profile.html" class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">ملف البطل</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="developer-showcase">
+                    <div class="developer-card-premium"
+                        style="background: #f8fbff; border-radius: 40px; padding: 2.5rem; border: 2px solid #eef5ff; box-shadow: 0 20px 50px rgba(0, 123, 255, 0.05); position: relative;">
+                        <div style="position: absolute; top: -30px; left: 50%; transform: translateX(-50%);">
+                            <img src="assets/img/abdullah.jpg" class="developer-portrait organic-frame"
+                                style="width: 100px; height: 100px; border: 5px solid white; box-shadow: 0 10px 25px rgba(0,0,0,0.1);"
+                                alt="عبد الله مصطفى">
+                        </div>
+                        <div style="margin-top: 60px; text-align: center;">
+                            <p class="dedication-text"
+                                style="color: #888; font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 700;">المصمم
+                                والمطور للموقع بالكامل</p>
+                            <h4 class="developer-name" style="font-size: 1.8rem; margin-bottom: 1rem;">عبد الله مصطفى
+                            </h4>
+                            <div style="display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap;">
+                                <a href="https://wa.me/+201063006506" class="box-lift"
+                                    style="display: flex; align-items: center; gap: 0.5rem; background: #25D366; color: white; padding: 8px 15px; border-radius: 12px; text-decoration: none; font-size: 0.9rem; font-weight: 700;">
+                                    <i class="fab fa-whatsapp"></i> تواصل معي
+                                </a>
+                                <a href="#" class="box-lift"
+                                    style="display: flex; align-items: center; gap: 0.5rem; background: #fff; color: #555; padding: 8px 15px; border-radius: 12px; text-decoration: none; font-size: 0.9rem; font-weight: 700; border: 1px solid #eee;">
+                                    <i class="fas fa-external-link-alt"></i> أعمالي
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom"
+                style="text-align: center; padding-top: 3rem; border-top: 1px solid #f0f0f0; position: relative; z-index: 2;">
+                <p style="color: #aaa; font-size: 1rem; font-weight: 600;">&copy; ٢٠٢٦ جميع الحقوق محفوظة - البطل إياد
+                    مصطفى صابر ✨</p>
+            </div>
+
+            <div
+                style="position: absolute; bottom: -50px; left: -50px; width: 200px; height: 200px; background: var(--primary); opacity: 0.03; border-radius: 50%;">
+            </div>
+            <div
+                style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: var(--accent); opacity: 0.03; border-radius: 50%;">
+            </div>
+        </footer>
+    </div>
+
+    <!-- Game Modal -->
+    <div id="game-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div id="game-container">
+                <!-- Game content loads here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/arabic-games.js"></script>
+    <script src="js/islamic-games.js"></script>
+    <script src="js/social-games.js"></script>
+    <script src="js/math-games.js"></script>
+    <script src="js/science-games.js"></script>
+    <script src="js/english-games.js"></script>
+    <script src="js/sprint-games.js"></script>
+    <script src="js/discovery-games.js"></script>
+    <script src="js/creative-games.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/encouragement-games.js"></script>
+    <script src="js/innovation-games.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

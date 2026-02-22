@@ -1,0 +1,223 @@
+{
+    "avatar_default": {
+        "id": "avatar_default",
+        "type": "avatar",
+        "name": "المستكشف",
+        "price": 0,
+        "icon": "👦"
+    },
+    "avatar_astronaut": {
+        "id": "avatar_astronaut",
+        "type": "avatar",
+        "name": "رائد الفضاء",
+        "price": 500,
+        "icon": "👨‍🚀"
+    },
+    "avatar_robot": {
+        "id": "avatar_robot",
+        "type": "avatar",
+        "name": "الروبوت الذكي",
+        "price": 800,
+        "icon": "🤖"
+    },
+    "avatar_lion": {
+        "id": "avatar_lion",
+        "type": "avatar",
+        "name": "الأسد الشجاع",
+        "price": 600,
+        "icon": "🦁"
+    },
+    "avatar_cat": {
+        "id": "avatar_cat",
+        "type": "avatar",
+        "name": "القطة اللطيفة",
+        "price": 400,
+        "icon": "🐱"
+    },
+    "avatar_fox": {
+        "id": "avatar_fox",
+        "type": "avatar",
+        "name": "الثعلب الماكر",
+        "price": 500,
+        "icon": "🦊"
+    },
+    "avatar_dragon": {
+        "id": "avatar_dragon",
+        "type": "avatar",
+        "name": "التنين الأسطوري",
+        "price": 1500,
+        "icon": "🐲",
+        "req": {
+            "subject": "islamic",
+            "value": 500
+        }
+    },
+    "avatar_whale": {
+        "id": "avatar_whale",
+        "type": "avatar",
+        "name": "الحوت العملاق",
+        "price": 1200,
+        "icon": "🐋",
+        "req": {
+            "subject": "science",
+            "value": 800
+        }
+    },
+    "avatar_phoenix": {
+        "id": "avatar_phoenix",
+        "type": "avatar",
+        "name": "العنقاء",
+        "price": 2000,
+        "icon": "🐦‍🔥",
+        "req": {
+            "subject": "arabic",
+            "value": 1000
+        }
+    },
+    "avatar_wizard": {
+        "id": "avatar_wizard",
+        "type": "avatar",
+        "name": "الساحر الحكيم",
+        "price": 1800,
+        "icon": "🧙",
+        "req": {
+            "subject": "math",
+            "value": 1000
+        }
+    },
+    "avatar_alien": {
+        "id": "avatar_alien",
+        "type": "avatar",
+        "name": "الفضائي الزائر",
+        "price": 900,
+        "icon": "👽",
+        "req": {
+            "subject": "english",
+            "value": 600
+        }
+    },
+    "job_math": {
+        "id": "job_math",
+        "type": "job",
+        "name": "عبقري حساب",
+        "price": 600,
+        "icon": "🧮",
+        "bonus": "+٥ نقاط إضافية في الرياضيات",
+        "req": {
+            "subject": "math",
+            "value": 200
+        }
+    },
+    "job_science": {
+        "id": "job_science",
+        "type": "job",
+        "name": "عالم مختبر",
+        "price": 600,
+        "icon": "🧪",
+        "bonus": "+٥ نقاط إضافية في العلوم",
+        "req": {
+            "subject": "science",
+            "value": 200
+        }
+    },
+    "job_arabic": {
+        "id": "job_arabic",
+        "type": "job",
+        "name": "شاعر فصيح",
+        "price": 600,
+        "icon": "📜",
+        "bonus": "+٥ نقاط إضافية في العربي",
+        "req": {
+            "subject": "arabic",
+            "value": 200
+        }
+    },
+    "job_english": {
+        "id": "job_english",
+        "type": "job",
+        "name": "Writer Guru",
+        "price": 600,
+        "icon": "✍️",
+        "bonus": "+5 Bonus Points in English",
+        "req": {
+            "subject": "english",
+            "value": 200
+        }
+    },
+    "job_islamic": {
+        "id": "job_islamic",
+        "type": "job",
+        "name": "داعية صغير",
+        "price": 600,
+        "icon": "🕌",
+        "bonus": "+٥ نقاط إضافية في التربية الإسلامية",
+        "req": {
+            "subject": "islamic",
+            "value": 150
+        }
+    },
+    "quote_dream": {
+        "id": "quote_dream",
+        "type": "quote",
+        "name": "بطاقة الحلم",
+        "price": 300,
+        "icon": "✨",
+        "content": "احلم كبيراً، فالمستقبل يبدأ بخطوة!",
+        "backColor": "#4A148C"
+    },
+    "quote_learn": {
+        "id": "quote_learn",
+        "type": "quote",
+        "name": "بطاقة العلم",
+        "price": 300,
+        "icon": "📚",
+        "content": "العلم نور، والجهد مفتاح النجاح.",
+        "backColor": "#004D40"
+    },
+    "quote_star": {
+        "id": "quote_star",
+        "type": "quote",
+        "name": "بطاقة النجم",
+        "price": 400,
+        "icon": "⭐",
+        "content": "كن كالنجم، لامعاً وعالياً!",
+        "backColor": "#F57F17"
+    },
+    "quote_kind": {
+        "id": "quote_kind",
+        "type": "quote",
+        "name": "بطاقة اللطف",
+        "price": 250,
+        "icon": "❤️",
+        "content": "الكلمة الطيبة صدقة.",
+        "backColor": "#C62828"
+    },
+    "theme_candy": {
+        "id": "theme_candy",
+        "type": "theme",
+        "name": "عالم الحلوى",
+        "price": 2000,
+        "icon": "🍭",
+        "backColor": "#FCE4EC"
+    },
+    "theme_space": {
+        "id": "theme_space",
+        "type": "theme",
+        "name": "الفضاء العميق",
+        "price": 2500,
+        "icon": "🌌",
+        "backColor": "#1A237E"
+    },
+    "theme_nature": {
+        "id": "theme_nature",
+        "type": "theme",
+        "name": "طبيعة خلابة",
+        "price": 1800,
+        "icon": "🌿",
+        "backColor": "#E8F5E9",
+        "req": {
+            "subject": "science",
+            "value": 1000
+        }
+    }
+}

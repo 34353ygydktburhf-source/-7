@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قاعة الأبطال البراقة - أكاديمية البطل إياد</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+            color: #333;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '✨';
+            position: fixed;
+            top: 10%;
+            left: 5%;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: parkFloat 4s infinite;
+        }
+
+        body::after {
+            content: '🌟';
+            position: fixed;
+            bottom: 15%;
+            right: 8%;
+            font-size: 2.5rem;
+            opacity: 0.3;
+            animation: parkFloat 5s infinite reverse;
+        }
+
+        .hall-of-fame-title {
+            font-size: 4rem;
+            font-weight: 900;
+            text-align: center;
+            margin: 3rem 0;
+            background: linear-gradient(to bottom, #f59e0b, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 3px 10px rgba(245, 158, 11, 0.3));
+        }
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.4));
+            }
+
+            to {
+                filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+            }
+        }
+
+        /* Isolated Board Container */
+        .quest-board-isolated {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(30px) saturate(180%);
+            border: 4px solid rgba(255, 255, 255, 0.6);
+            border-radius: 60px;
+            box-shadow:
+                0 40px 100px rgba(0, 0, 0, 0.2),
+                inset 0 0 40px rgba(255, 255, 255, 0.4);
+            margin: 2rem auto;
+            padding: 4rem;
+            max-width: 1400px;
+            width: 95%;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+            animation: boardIn 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        @keyframes boardIn {
+            0% {
+                transform: translateY(50px) scale(0.95);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Premium Board Frame */
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 35px;
+            padding: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            border: 4px solid #fff;
+            color: #333;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card i {
+            font-size: 3.5rem;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+        }
+
+        .stat-card label {
+            font-weight: 800;
+            color: #888;
+            font-size: 1rem;
+        }
+
+        .board-frame {
+            background: rgba(255, 255, 255, 0.95);
+            border: 12px solid #fff;
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.15),
+                inset 0 0 20px rgba(0, 0, 0, 0.05);
+            border-radius: 40px;
+            padding: 3rem;
+            margin-top: 2rem;
+            position: relative;
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+        }
+
+        .board-frame::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border: 2px solid rgba(0, 0, 0, 0.05);
+            border-radius: 45px;
+            pointer-events: none;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            width: 100%;
+        }
+
+        /* Trading Card Aesthetics */
+        .achievement-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 40px;
+            padding: 3rem;
+            text-align: center;
+            border: 5px solid #fff;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.05);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 480px;
+            justify-content: space-between;
+        }
+
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.8) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-20px) rotateY(10deg);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.12);
+        }
+
+        .achievement-card:hover::before {
+            opacity: 1;
+        }
+
+        .achievement-card.earned {
+            background: #fff;
+            border-color: #ffd700;
+        }
+
+        .achievement-card.locked {
+            filter: grayscale(0.5);
+            opacity: 0.7;
+        }
+
+        .achievement-icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            transition: transform 0.5s;
+        }
+
+        .achievement-card:hover .achievement-icon {
+            transform: scale(1.2) rotate(15deg);
+        }
+
+        .quest-progress-container {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 1.5rem;
+            width: 100%;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.02);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <nav class="navbar" style="grid-area: header;">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-crown"></i>
+                    <span>أكاديمية البطل <span class="highlight-name">إياد</span></span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                    <a href="subjects.html"><i class="fas fa-book"></i> المواد</a>
+                    <a href="games.html"><i class="fas fa-gamepad"></i> الألعاب</a>
+                    <a href="achievements.html" class="active"><i class="fas fa-trophy"></i> الأوسمة</a>
+                    <a href="shop.html" class="nav-item box-lift"><i class="fas fa-store"></i> المتجر</a>
+                </div>
+                <div class="user-info">
+                    <span class="points" id="points-display">٠ عملة</span>
+                    <span class="level" id="level-display">المستوى ١</span>
+                </div>
+            </div>
+        </nav>
+
+        <main style="max-width: 1400px; margin: 0 auto; padding: 2rem; width: 95%;">
+            <div class="hall-of-fame-title">✨ قاعة الأبطال البراقة ✨</div>
+
+            <div class="progress-stats">
+                <div class="stat-card">
+                    <i class="fas fa-coins" style="color: gold;"></i>
+                    <div>
+                        <span id="stat-points" style="font-size: 2.5rem; display: block;">٠</span>
+                        <label>الرصيد الملكي</label>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star" style="color: #FFD700;"></i>
+                    <div>
+                        <span id="stat-level" style="font-size: 2.5rem; display: block;">١</span>
+                        <label>المستوى الحالي</label>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-fire" style="color: #FF7043;"></i>
+                    <div>
+                        <span id="stat-streak" style="font-size: 2.5rem; display: block;">٠</span>
+                        <label>سلسلة الانتصارات</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shop-tabs">
+                <button class="tab-btn active" onclick="switchQuestTab('daily')">📅 المهام اليومية</button>
+                <button class="tab-btn" onclick="switchQuestTab('weekly')">🏆 تحديات الأسبوع</button>
+                <button class="tab-btn" onclick="switchQuestTab('badges')">🎖️ حائط البطولات</button>
+            </div>
+
+            <div class="board-frame">
+                <div id="quest-container" class="achievements-grid tab-content-wrapper">
+                    <!-- Quests -->
+                </div>
+                <div id="achievements-grid" class="achievements-grid tab-content-wrapper" style="display: none;">
+                    <!-- Badges -->
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer"
+            style="padding: 6rem 5% 3rem; background: #fff; border-top: 1px solid #eee; margin-top: 5rem; position: relative; overflow: hidden;">
+            <div class="footer-decoration"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));">
+            </div>
+
+            <div class="footer-content"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; margin-bottom: 4rem; direction: rtl; text-align: right; position: relative; z-index: 2;">
+
+                <div class="footer-brand">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div class="organic-frame"
+                            style="width: 60px; height: 60px; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 style="color: var(--primary); margin: 0; font-size: 2.2rem; font-weight: 900;">أكاديمية إياد
+                        </h3>
+                    </div>
+                    <p style="color: #666; font-size: 1.2rem; line-height: 1.8; max-width: 400px;">بوابة إياد السحرية
+                        للتعلم والمرح. حيث تتحول الأحلام إلى مهارات واللعب إلى تفوق.</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <a href="#" class="box-lift"
+                            style="width: 45px; height: 45px; border-radius: 12px; background: #f0f7ff; color: #007bff; display: flex; align-items: center; justify-content: center; text-decoration: none;"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="box-lift"
+                            style="width: 45px; height: 45px; border-radius: 12px; background: #fff0f0; color: #ff0000; display: flex; align-items: center; justify-content: center; text-decoration: none;"><i
+                                class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-nav-groups" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <h4
+                            style="margin-bottom: 2rem; font-size: 1.3rem; color: #333; position: relative; padding-right: 1.5rem;">
+                            <span
+                                style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 8px; height: 8px; background: var(--accent); border-radius: 50%;"></span>
+                            استكشف
+                        </h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 1.2rem;"><a href="index.html" class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">الرئيسية</a></li>
+                            <li style="margin-bottom: 1.2rem;"><a href="subjects.html" class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">المواد الدراسية</a>
+                            </li>
+                            <li style="margin-bottom: 1.2rem;"><a href="games.html" class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">مدينة الألعاب</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4
+                            style="margin-bottom: 2rem; font-size: 1.3rem; color: #333; position: relative; padding-right: 1.5rem;">
+                            <span
+                                style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 8px; height: 8px; background: var(--secondary); border-radius: 50%;"></span>
+                            الإنجازات
+                        </h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 1.2rem;"><a href="achievements.html"
+                                    class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">قاعة الأبطال</a></li>
+                            <li style="margin-bottom: 1.2rem;"><a href="shop.html" class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">متجر الكنوز</a></li>
+                            <li style="margin-bottom: 1.2rem;"><a href="profile.html" class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">ملف البطل</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="developer-showcase">
+                    <div class="developer-card-premium"
+                        style="background: #f8fbff; border-radius: 40px; padding: 2.5rem; border: 2px solid #eef5ff; box-shadow: 0 20px 50px rgba(0, 123, 255, 0.05); position: relative;">
+                        <div style="position: absolute; top: -30px; left: 50%; transform: translateX(-50%);">
+                            <img src="assets/img/abdullah.jpg" class="developer-portrait organic-frame"
+                                style="width: 100px; height: 100px; border: 5px solid white; box-shadow: 0 10px 25px rgba(0,0,0,0.1);"
+                                alt="عبد الله مصطفى">
+                        </div>
+                        <div style="margin-top: 60px; text-align: center;">
+                            <p class="dedication-text"
+                                style="color: #888; font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 700;">المصمم
+                                والمطور للموقع بالكامل</p>
+                            <h4 class="developer-name" style="font-size: 1.8rem; margin-bottom: 1rem;">عبد الله مصطفى
+                            </h4>
+                            <div style="display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap;">
+                                <a href="https://wa.me/+201063006506" class="box-lift"
+                                    style="display: flex; align-items: center; gap: 0.5rem; background: #25D366; color: white; padding: 8px 15px; border-radius: 12px; text-decoration: none; font-size: 0.9rem; font-weight: 700;">
+                                    <i class="fab fa-whatsapp"></i> تواصل معي
+                                </a>
+                                <a href="#" class="box-lift"
+                                    style="display: flex; align-items: center; gap: 0.5rem; background: #fff; color: #555; padding: 8px 15px; border-radius: 12px; text-decoration: none; font-size: 0.9rem; font-weight: 700; border: 1px solid #eee;">
+                                    <i class="fas fa-external-link-alt"></i> أعمالي
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom"
+                style="text-align: center; padding-top: 3rem; border-top: 1px solid #f0f0f0; position: relative; z-index: 2;">
+                <p style="color: #aaa; font-size: 1rem; font-weight: 600;">&copy; ٢٠٢٦ جميع الحقوق محفوظة - البطل إياد
+                    مصطفى صابر ✨</p>
+            </div>
+
+            <div
+                style="position: absolute; bottom: -50px; left: -50px; width: 200px; height: 200px; background: var(--primary); opacity: 0.03; border-radius: 50%;">
+            </div>
+            <div
+                style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: var(--accent); opacity: 0.03; border-radius: 50%;">
+            </div>
+        </footer>
+    </div>
+
+    <div id="notification-container"></div>
+
+    <div id="game-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div id="game-container"></div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Global Tab Switcher
+        window.switchQuestTab = function (type) {
+            const containers = document.querySelectorAll('.tab-content-wrapper');
+            containers.forEach(c => c.classList.add('fade-out'));
+
+            setTimeout(() => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                const targetButton = document.querySelector(`.tab-btn[onclick*="${type}"]`);
+                if (targetButton) {
+                    targetButton.classList.add('active');
+                }
+
+                if (type === 'badges') {
+                    document.getElementById('achievements-grid').style.display = 'grid';
+                    document.getElementById('quest-container').style.display = 'none';
+                    refreshBadgesUI();
+                } else {
+                    document.getElementById('achievements-grid').style.display = 'none';
+                    document.getElementById('quest-container').style.display = 'grid';
+                    renderQuests(type);
+                }
+
+                containers.forEach(c => {
+                    c.classList.remove('fade-out');
+                });
+            }, 400);
+        };
+
+        function renderQuests(type = 'daily') {
+            const container = document.getElementById('quest-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (!window.progressSystem || !window.progressSystem.activeTasks) {
+                setTimeout(() => renderQuests(type), 100);
+                return;
+            }
+
+            const tasks = window.progressSystem.activeTasks.filter(t => t.type === type);
+
+            if (tasks.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 5rem; color: #fff; opacity: 0.7;">
+                        <i class="fas fa-calendar-check" style="font-size: 5rem; margin-bottom: 1rem;"></i>
+                        <h2>لا توجد مهام متاحة حالياً</h2>
+                        <p>عد لاحقاً للحصول على تحديات جديدة!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            tasks.forEach(task => {
+                const percent = Math.min(100, (task.progress / task.goal) * 100);
+                const isDone = task.progress >= task.goal;
+                const card = document.createElement('div');
+                card.className = `achievement-card quest-card ${task.claimed ? 'claimed' : (isDone ? 'complete' : '')}`;
+                card.innerHTML = `
+                    <div class="achievement-icon" style="color: ${isDone ? '#4CAF50' : '#FF9800'}">
+                        <i class="fas ${task.icon || 'fa-star'}"></i>
+                    </div>
+                    <h3>${task.title}</h3>
+                    <div class="quest-progress-container" style="width: 100%; margin: 1.5rem 0;">
+                        <div style="display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 5px; color: #333;">
+                            <span>التقدم</span>
+                            <span>${window.progressSystem.numberToArabic(task.progress)} / ${window.progressSystem.numberToArabic(task.goal)}</span>
+                        </div>
+                        <div style="height: 12px; background: #eee; border-radius: 10px; overflow: hidden;">
+                            <div style="width: ${percent}%; height: 100%; background: linear-gradient(90deg, #FF9800, #FFD700); transition: width 0.5s;"></div>
+                        </div>
+                    </div>
+                    <div class="reward-info" style="margin-bottom: 1.5rem; font-weight: 900; color: #e67e22;">
+                        مكافأة: ${window.progressSystem.numberToArabic(task.reward)} عملة ذهبية 💰
+                    </div>
+                    <button class="btn ${task.claimed ? 'btn-success' : (isDone ? 'btn-primary pulse-btn' : 'btn-secondary')}" 
+                        ${isDone && !task.claimed ? '' : 'disabled'} 
+                        onclick="claimTask('${task.id}')">
+                        ${task.claimed ? 'تم الاستلام ✓' : (isDone ? 'استلام الجائزة ✨' : 'في الانتظار...')}
+                    </button>
+                    ${task.claimed ? '<div class="completed-ribbon">تم!</div>' : ''}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        window.claimTask = function (id) {
+            if (window.progressSystem.claimTask(id)) {
+                if (window.audioManager) window.audioManager.playSound('win');
+                renderQuests(document.querySelector('.tab-btn.active').getAttribute('onclick').match(/'([^']+)'/)[1]);
+                updateStatsUI();
+            }
+        }
+
+        async function refreshBadgesUI() {
+            const grid = document.getElementById('achievements-grid');
+            if (!grid) return;
+
+            try {
+                const response = await fetch('data/achievements.json');
+                const data = await response.json();
+                const earnedBadges = window.progressSystem.badges || [];
+
+                grid.innerHTML = '';
+                data.badges.forEach((badge) => {
+                    const isEarned = earnedBadges.includes(badge.id);
+                    const card = document.createElement('div');
+                    card.className = `achievement-card ${isEarned ? 'earned' : 'locked'}`;
+                    card.innerHTML = `
+                        <div class="achievement-icon" style="color: ${isEarned ? (badge.color || '#FFD700') : '#ccc'}">
+                            <i class="${badge.icon || 'fas fa-medal'}"></i>
+                        </div>
+                        <h3>${badge.name}</h3>
+                        <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">${badge.description}</p>
+                        <div class="badge-status ${isEarned ? 'status-earned' : 'status-locked'}" style="font-weight: 800; font-size: 0.8rem;">
+                            ${isEarned ? '<i class="fas fa-check-circle"></i> تم الحصول عليه' : '<i class="fas fa-lock"></i> مقفل'}
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            } catch (e) {
+                console.error('Badge Load Error:', e);
+            }
+        }
+
+        function updateStatsUI() {
+            if (!window.progressSystem) return;
+            document.getElementById('stat-points').textContent = window.progressSystem.numberToArabic(window.progressSystem.points);
+            document.getElementById('stat-level').textContent = window.progressSystem.numberToArabic(window.progressSystem.level);
+            // Streak could be added to progressSystem or calculated
+            const streak = localStorage.getItem('loginStreak') || 1;
+            document.getElementById('stat-streak').textContent = window.progressSystem.numberToArabic(streak);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuests('daily');
+            setTimeout(updateStatsUI, 300);
+        });
+    </script>
+</body>
+
+</html>

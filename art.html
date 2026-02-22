@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفنون والإبداع - أكاديمية البطل إياد</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="subject-page" data-subject="art">
+    <div class="main-container">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-crown"></i>
+                    <span>أكاديمية البطل <span class="highlight-name">إياد</span></span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                    <a href="subjects.html" class="active"><i class="fas fa-map"></i> خريطة المواد</a>
+                    <a href="games.html"><i class="fas fa-gamepad"></i> مدينة الألعاب</a>
+                </div>
+                <div class="user-info">
+                    <span class="points" id="points-display"><img src="assets/img/gold-coin.png"
+                            style="width: 25px; vertical-align: middle;">٠ عملة</span>
+                </div>
+            </div>
+        </nav>
+
+        <header class="subject-header" style="background: #9b59b6; color: white; padding: 4rem 5%; text-align: center;">
+            <div class="organic-frame"
+                style="width: 120px; height: 120px; background: white; color: #9b59b6; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                <i class="fas fa-paint-brush"></i>
+            </div>
+            <h1>الفنون والإبداع</h1>
+            <p>أطلق العنان لخيالك وارسم مستقبلاً مشرقاً!</p>
+        </header>
+
+        <main style="padding: 3rem 5%;">
+            <div class="lessons-section">
+                <h2 style="margin-bottom: 2rem;"><i class="fas fa-magic"></i> دروس الإبداع</h2>
+                <div class="lessons-container">
+                    <!-- Dynamic Lessons -->
+                </div>
+            </div>
+
+            <div class="games-section" style="margin-top: 4rem;">
+                <h2 style="margin-bottom: 2rem;"><i class="fas fa-gamepad"></i> ألعاب فنية</h2>
+                <div class="games-grid"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                    <div class="game-card box-lift" onclick="startGame('drawingBoard')">
+                        <div class="game-thumb" style="background: #9b59b6; color: white;"><i
+                                class="fas fa-paint-brush"></i></div>
+                        <div class="game-info">
+                            <h3>المرسم الصغير</h3>
+                            <p>ارسم لوحاتك الجميلة وشاركها مع أصدقائك.</p>
+                            <button class="start-btn">العـب الآن</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Game Modal -->
+    <div id="game-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div id="game-container"></div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/creative-games.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

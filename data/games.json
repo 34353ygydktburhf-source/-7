@@ -1,0 +1,296 @@
+{
+    "letterFishing": {
+        "id": "letterFishing",
+        "subject": "arabic",
+        "title": "صيد الحروف",
+        "icon": "fas fa-fish",
+        "color": "var(--arabic-color)"
+    },
+    "mathMarket": {
+        "id": "mathMarket",
+        "subject": "math",
+        "title": "المتجر الصغير",
+        "icon": "fas fa-shopping-basket",
+        "color": "var(--math-color)"
+    },
+    "animalClass": {
+        "id": "animalClass",
+        "subject": "science",
+        "title": "مملكة الحيوان",
+        "icon": "fas fa-paw",
+        "color": "var(--science-color)"
+    },
+    "englishMemory": {
+        "id": "englishMemory",
+        "subject": "english",
+        "title": "Word Memory",
+        "icon": "fas fa-layer-group",
+        "color": "var(--english-color)"
+    },
+    "islamicPillars": {
+        "id": "islamicPillars",
+        "subject": "islamic",
+        "title": "أركان الإسلام",
+        "icon": "fas fa-mosque",
+        "color": "var(--islamic-color)"
+    },
+    "socialMap": {
+        "id": "socialMap",
+        "subject": "social",
+        "title": "خريطة الوطن",
+        "icon": "fas fa-map-marked-alt",
+        "color": "var(--social-color)"
+    },
+    "arabicSprint": {
+        "id": "arabicSprint",
+        "subject": "arabic",
+        "title": "سريع الحروف",
+        "icon": "fas fa-bolt",
+        "color": "var(--arabic-color)"
+    },
+    "mathPop": {
+        "id": "mathPop",
+        "subject": "math",
+        "title": "فرقعة الأرقام",
+        "icon": "fas fa-certificate",
+        "color": "var(--math-color)"
+    },
+    "scienceLab": {
+        "id": "scienceLab",
+        "subject": "science",
+        "title": "مختبر الألوان",
+        "icon": "fas fa-flask",
+        "color": "var(--science-color)"
+    },
+    "arabicPop": {
+        "id": "arabicPop",
+        "subject": "arabic",
+        "title": "فرقعة الحروف",
+        "icon": "fas fa-burst",
+        "color": "var(--arabic-color)"
+    },
+    "islamicHistory": {
+        "id": "islamicHistory",
+        "subject": "islamic",
+        "title": "تاريخنا العظيم",
+        "icon": "fas fa-history",
+        "color": "var(--islamic-color)"
+    },
+    "drawingBoard": {
+        "id": "drawingBoard",
+        "subject": "art",
+        "title": "المرسم الصغير",
+        "icon": "fas fa-paint-brush",
+        "color": "#9b59b6"
+    },
+    "animalDiscovery": {
+        "id": "animalDiscovery",
+        "subject": "science",
+        "title": "مستكشف الحيوانات",
+        "icon": "fas fa-paw",
+        "color": "#81c784"
+    },
+    "spellingBee": {
+        "id": "spellingBee",
+        "subject": "english",
+        "title": "بطل الإملاء 🐝",
+        "icon": "fas fa-spell-check",
+        "color": "#fdd835"
+    },
+    "mathRocket": {
+        "id": "mathRocket",
+        "subject": "math",
+        "title": "انطلاق الصاروخ",
+        "icon": "fas fa-rocket",
+        "color": "#f1c40f"
+    },
+    "wordSearch": {
+        "id": "wordSearch",
+        "subject": "english",
+        "title": "البحث عن الكلمات",
+        "icon": "fas fa-search",
+        "color": "#3498db"
+    },
+    "rhymeTime": {
+        "id": "rhymeTime",
+        "subject": "english",
+        "title": "وقت القافية 🎶",
+        "icon": "fas fa-music",
+        "color": "#FF7043"
+    },
+    "sentenceTrain": {
+        "id": "sentenceTrain",
+        "subject": "english",
+        "title": "قطار الجمل 🚄",
+        "icon": "fas fa-subway",
+        "color": "#4DB6AC"
+    },
+    "storyPuzzle": {
+        "id": "storyPuzzle",
+        "subject": "social",
+        "title": "لغز القصة",
+        "icon": "fas fa-book-open",
+        "color": "#e67e22"
+    },
+    "planetExplorer": {
+        "id": "planetExplorer",
+        "subject": "science",
+        "title": "مستكشف الفضاء",
+        "icon": "fas fa-user-astronaut",
+        "color": "#9b59b6"
+    },
+    "quantumBalancer": {
+        "id": "quantumBalancer",
+        "subject": "math",
+        "title": "الميزان الذكي",
+        "icon": "fas fa-balance-scale",
+        "color": "#1abc9c"
+    },
+    "echoCavern": {
+        "id": "echoCavern",
+        "subject": "science",
+        "title": "كهف الصدى",
+        "icon": "fas fa-assistive-listening-systems",
+        "color": "#34495e"
+    },
+    "microscopeMystery": {
+        "id": "microscopeMystery",
+        "subject": "science",
+        "title": "المجهر العجيب",
+        "icon": "fas fa-microscope",
+        "color": "#e91e63"
+    },
+    "inkFlow": {
+        "id": "inkFlow",
+        "subject": "arabic",
+        "title": "تدفق الحبر",
+        "icon": "fas fa-pen-nib",
+        "color": "#000"
+    },
+    "botCoder": {
+        "id": "botCoder",
+        "subject": "math",
+        "title": "المبرمج الصغير",
+        "icon": "fas fa-robot",
+        "color": "#607d8b"
+    },
+    "emotionMirror": {
+        "id": "emotionMirror",
+        "subject": "social",
+        "title": "مرآة المشاعر",
+        "icon": "fas fa-theater-masks",
+        "color": "#ff5252"
+    },
+    "wuduSteps": {
+        "id": "wuduSteps",
+        "subject": "islamic",
+        "title": "خطوات الوضوء",
+        "icon": "fas fa-hands-bubbles",
+        "color": "#8e44ad"
+    },
+    "mannersSort": {
+        "id": "mannersSort",
+        "subject": "social",
+        "title": "بستان الأخلاق",
+        "icon": "fas fa-hand-holding-heart",
+        "color": "#8e44ad"
+    },
+    "communityHelpers": {
+        "id": "communityHelpers",
+        "subject": "social",
+        "title": "أبطال المجتمع",
+        "icon": "fas fa-user-doctor",
+        "color": "#e67e22"
+    },
+    "flagMatch": {
+        "id": "flagMatch",
+        "subject": "social",
+        "title": "أعلام الدول",
+        "icon": "fas fa-flag",
+        "color": "#e67e22"
+    },
+    "mathMaze": {
+        "id": "mathMaze",
+        "subject": "math",
+        "title": "متاهة الأرقام",
+        "icon": "fas fa-puzzle-piece",
+        "color": "#3498db"
+    },
+    "shapeHunter": {
+        "id": "shapeHunter",
+        "subject": "math",
+        "title": "صائد الأشكال",
+        "icon": "fas fa-shapes",
+        "color": "#3498db"
+    },
+    "numberSort": {
+        "id": "numberSort",
+        "subject": "math",
+        "title": "ترتيب الأعداد",
+        "icon": "fas fa-sort-numeric-down",
+        "color": "#3498db"
+    },
+    "letterGarden": {
+        "id": "letterGarden",
+        "subject": "arabic",
+        "title": "حديقة الحروف",
+        "icon": "fas fa-seedling",
+        "color": "#16a085"
+    },
+    "arabicWordBuilder": {
+        "id": "arabicWordBuilder",
+        "subject": "arabic",
+        "title": "باني الكلمات",
+        "icon": "fas fa-cubes-stacked",
+        "color": "#16a085"
+    },
+    "sunMoon": {
+        "id": "sunMoon",
+        "subject": "arabic",
+        "title": "الشمس والقمر",
+        "icon": "fas fa-sun",
+        "color": "#16a085"
+    },
+    "weatherWatcher": {
+        "id": "weatherWatcher",
+        "subject": "science",
+        "title": "راصد الجو",
+        "icon": "fas fa-cloud-sun",
+        "color": "#27ae60"
+    },
+    "foodChain": {
+        "id": "foodChain",
+        "subject": "science",
+        "title": "سلسلة الغذاء",
+        "icon": "fas fa-link",
+        "color": "#27ae60"
+    },
+    "magnetMania": {
+        "id": "magnetMania",
+        "subject": "science",
+        "title": "قوة المغناطيس",
+        "icon": "fas fa-magnet",
+        "color": "#27ae60"
+    },
+    "englishWordBuilder": {
+        "id": "englishWordBuilder",
+        "subject": "english",
+        "title": "Word Builder",
+        "icon": "fas fa-keyboard",
+        "color": "#fdd835"
+    },
+    "capitalCatch": {
+        "id": "capitalCatch",
+        "subject": "english",
+        "title": "Capital Catch",
+        "icon": "fas fa-basket-shopping",
+        "color": "#fdd835"
+    },
+    "dayNight": {
+        "id": "dayNight",
+        "subject": "science",
+        "title": "الليل والنهار",
+        "icon": "fas fa-moon",
+        "color": "#3f51b5"
+    }
+}

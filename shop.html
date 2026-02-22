@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الأبطال - أكاديمية إياد</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: url('assets/img/shop-bg.png') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .shop-page-container {
+            flex: 1;
+            max-width: 1400px;
+            margin: 2rem auto;
+            width: 95%;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(25px) saturate(200%);
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            animation: modalPopup 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .shop-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .shop-header h1 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 5px 15px rgba(255, 112, 67, 0.2);
+        }
+
+        .shop-tabs {
+            margin-bottom: 4rem;
+        }
+
+        .user-stats-bar {
+            position: sticky;
+            top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            z-index: 100;
+        }
+
+        .stat-pill {
+            background: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .stat-pill:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container" style="max-width: 1400px; margin: 0 auto; width: 100%;">
+            <a href="index.html" class="logo">
+                <i class="fas fa-crown"></i>
+                <span>أكاديمية البطل <span class="highlight-name">إياد</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                <a href="subjects.html"><i class="fas fa-map"></i> خريطة المواد</a>
+                <a href="games.html"><i class="fas fa-gamepad"></i> مدينة الألعاب</a>
+                <a href="achievements.html"><i class="fas fa-trophy"></i> الأوسمة</a>
+                <a href="shop.html" class="active"><i class="fas fa-store"></i> المتجر</a>
+            </div>
+            <div class="user-info">
+                <span class="points" id="points-display"><img src="assets/img/gold-coin.png"
+                        style="width: 25px; vertical-align: middle; margin-left: 5px;">٠ عملة</span>
+                <span class="level" id="level-display">المستوى ١</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="shop-page-container">
+        <div class="shop-header">
+            <h1>متجر الأبطال 🏰💎</h1>
+            <p style="font-size: 1.2rem; font-weight: 700; color: #666;">أنفق نقاطك بذكاء لترقية بطلك وتغيير عالمك!</p>
+        </div>
+
+        <div class="user-stats-bar">
+            <div class="stat-pill">
+                <img src="assets/img/gold-coin.png" style="width: 25px; vertical-align: middle;">
+                <span id="shop-points-val">٠</span>
+            </div>
+            <div class="stat-pill">
+                <i class="fas fa-briefcase" style="color: #42A5F5;"></i>
+                <span id="active-job-val">باحث عن عمل</span>
+            </div>
+            <div class="stat-pill">
+                <i class="fas fa-user-circle" style="color: var(--primary);"></i>
+                <span class="user-avatar-display">👦</span>
+            </div>
+        </div>
+
+        <div class="shop-tabs">
+            <button class="tab-btn active" onclick="window.shopSystem.switchTab('avatar', this)">الشخصيات 👦</button>
+            <button class="tab-btn" onclick="window.shopSystem.switchTab('job', this)">الوظائف 💼</button>
+            <button class="tab-btn" onclick="window.shopSystem.switchTab('theme', this)">السمات 🎨</button>
+            <button class="tab-btn" onclick="window.shopSystem.switchTab('quote', this)">حكم ملكية 📜</button>
+        </div>
+
+        <div id="shop-grid" class="shop-grid">
+            <!-- Items loaded by shop.js -->
+        </div>
+    </div>
+
+    <div id="game-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div id="game-container"></div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

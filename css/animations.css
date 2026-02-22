@@ -1,0 +1,371 @@
+/* Amusement Park Reward Effects */
+@keyframes starPulse {
+    0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 0 gold);
+    }
+
+    50% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 15px gold);
+    }
+
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 0 gold);
+    }
+}
+
+.star-reward {
+    animation: starPulse 1s ease-in-out infinite;
+}
+
+/* Float Animation for Park Elements */
+@keyframes parkFloat {
+    0% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(0);
+    }
+}
+
+.box-lift {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.box-lift:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+/* Confetti */
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-10vh) rotate(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.confetti {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    top: -20px;
+    z-index: 10001;
+    border-radius: 2px;
+    animation: confettiFall 3s linear forwards;
+}
+
+/* Content Entrance */
+@keyframes slideInUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.lesson-card {
+    opacity: 0;
+    animation: slideInUp 0.5s ease-out forwards;
+}
+
+/* Error shaking fix */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20%,
+    60% {
+        transform: translateX(-8px);
+    }
+
+    40%,
+    80% {
+        transform: translateX(8px);
+    }
+}
+
+.error-shake {
+    animation: shake 0.4s ease-in-out;
+    border: 2px solid #e74c3c !important;
+}
+
+/* Achievement card shine */
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+
+    20% {
+        left: 100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+.achievement-card.earned::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: skewX(-25deg);
+    animation: shine 4s infinite linear;
+}
+
+@keyframes textGlow {
+
+    0%,
+    100% {
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.2), 0 0 10px rgba(var(--primary-rgb), 0.2);
+    }
+
+    50% {
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.5), 0 0 30px rgba(var(--primary-rgb), 0.5);
+    }
+}
+
+@keyframes rainbowGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.developer-name {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff00cc, #3333ff, #00d4ff, #ff00cc);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    animation: rainbowGradient 4s linear infinite;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.developer-name:hover {
+    transform: scale(1.1) rotate(2deg);
+    filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5));
+}
+
+.dedication-text {
+    animation: parkFloat 3s ease-in-out infinite;
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.interactive-footer-link {
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.interactive-footer-link:hover {
+    color: var(--accent) !important;
+    transform: translateX(-5px);
+}
+
+@keyframes profileBreath {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 10px 30px rgba(var(--primary-rgb), 0.3);
+    }
+}
+
+.developer-portrait {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    object-fit: cover;
+    margin-bottom: 1rem;
+    animation: profileBreath 4s ease-in-out infinite;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: #f0f0f0;
+}
+
+.developer-portrait:hover {
+    transform: scale(1.15) rotate(5deg);
+    border-color: var(--accent);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.developer-showcase-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+/* Milestone Celebration */
+.milestone-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.5s ease-out;
+}
+
+.milestone-content {
+    text-align: center;
+    color: white;
+    padding: 3rem;
+    position: relative;
+    animation: slideInUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.milestone-icon {
+    font-size: 8rem;
+    margin-bottom: 1rem;
+    animation: starPulse 2s infinite;
+}
+
+.milestone-title {
+    font-size: 4rem;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, #ffd700, #fff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+}
+
+.milestone-stars {
+    font-size: 2rem;
+    margin: 1rem 0;
+}
+
+.milestone-badge-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.4) 0%, transparent 70%);
+    z-index: -1;
+    animation: pulse 2s infinite;
+}
+
+/* Organic Frame Morphing */
+@keyframes morphing {
+    0% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+
+    50% {
+        border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    }
+
+    100% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+}
+
+.organic-frame {
+    animation: morphing 8s ease-in-out infinite;
+    overflow: hidden;
+    object-fit: cover;
+    transition: all 0.5s ease;
+}
+
+.organic-frame:hover {
+    transform: scale(1.05) rotate(2deg);
+    filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.2));
+
+}
+
+@keyframes floatUpReward {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 0;
+    }
+
+    20% {
+        transform: translate(-50%, -80%) scale(1.2);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -200%) scale(1);
+        opacity: 0;
+    }
+}
+
+@keyframes rewardShake {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translate(-5px, -2px);
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translate(5px, 2px);
+    }
+}
+
+.floating-coin {
+    font-family: 'Cairo', sans-serif;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+}

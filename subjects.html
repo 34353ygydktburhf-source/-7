@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المواد الدراسية - مدرسة الصغار</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/subjects.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="main-container">
+        <nav class="navbar" style="grid-area: header;">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-crown"></i>
+                    <span>أكاديمية البطل <span class="highlight-name">إياد</span></span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                    <a href="subjects.html" class="active"><i class="fas fa-map"></i> خريطة المواد</a>
+                    <a href="games.html"><i class="fas fa-gamepad"></i> مدينة الألعاب</a>
+                    <a href="achievements.html"><i class="fas fa-trophy"></i> الأوسمة</a>
+                    <a href="shop.html" class="nav-item box-lift"><i class="fas fa-store"></i> المتجر</a>
+                </div>
+                <div class="user-info">
+                    <span class="points" id="points-display"><img src="assets/img/gold-coin.png"
+                            style="width: 25px; vertical-align: middle; margin-left: 5px;">٠ عملة</span>
+                    <span class="level" id="level-display">المستوى ١</span>
+                </div>
+            </div>
+        </nav>
+
+        <main style="grid-area: main; padding: 3rem 5%;">
+            <header style="text-align: center; margin-bottom: 4rem;">
+                <h1 style="font-size: 3.5rem; color: var(--primary); margin-bottom: 1.5rem;">خريطة المعرفة الذكية 🗺️✨
+                </h1>
+                <p
+                    style="font-size: 1.4rem; color: var(--text-secondary); max-width: 800px; margin: 0 auto; line-height: 1.6;">
+                    هذه ليست مجرد قائمة دروس، بل هي رحلتك لتصبح بطلاً خارقاً في العلم! كل مادة هي "قارة" جديدة عليك
+                    استكشافها وجمع كنوزها من الأوسمة والنقاط.
+                </p>
+            </header>
+
+            <div class="knowledge-map-container" style="display: flex; flex-direction: column; gap: 3rem;">
+                <!-- Main Journey Path -->
+                <div class="journey-path">
+                    <div class="path-line"></div>
+
+                    <div class="subject-row">
+                        <div class="subject-card box-lift" data-subject="arabic"
+                            onclick="window.location.href='arabic.html'">
+                            <div class="subject-icon" style="background: var(--arabic-color); color: white;"><i
+                                    class="fas fa-book-open"></i></div>
+                            <div class="subject-info">
+                                <h3>اللغة العربية</h3>
+                                <p>هنا تبدأ رحلة الفصاحة والبيان. تعلم جمال حروفنا وقصصنا العظيمة.</p>
+                                <div class="purpose-tag">الهدف: طلاقة اللسان وحب القراءة</div>
+                            </div>
+                        </div>
+                        <div style="border-right: 4.5px solid var(--arabic-color);">
+                            <h4 style="color: var(--arabic-color); font-size: 1.5rem; margin-bottom: 0.5rem;">الخطوة
+                                الأولى: الفصاحة</h4>
+                            <p>الحروف، الحركات، والكلمات الأولى لتبني مستقبلك.</p>
+                        </div>
+                    </div>
+
+                    <div class="subject-row">
+                        <div class="subject-card box-lift" data-subject="math"
+                            onclick="window.location.href='math.html'">
+                            <div class="subject-icon" style="background: var(--math-color); color: white;"><i
+                                    class="fas fa-calculator"></i></div>
+                            <div class="subject-info">
+                                <h3>الرياضيات</h3>
+                                <p>طور ذكاءك الرياضي وتعلم فن حل الألغاز والأرقام بسرعة البرق.</p>
+                                <div class="purpose-tag">الهدف: التفكير المنطقي والعمليات الحسابية</div>
+                            </div>
+                        </div>
+                        <div style="border-left: 4.5px solid var(--math-color);">
+                            <h4 style="color: var(--math-color); font-size: 1.5rem; margin-bottom: 0.5rem;">الخطوة
+                                الثانية: الذكاء</h4>
+                            <p>من الجمع البسيط إلى الألغاز المعقدة التي تنمي عقلك.</p>
+                        </div>
+                    </div>
+
+                    <div class="subject-row">
+                        <div class="subject-card box-lift" data-subject="science"
+                            onclick="window.location.href='science.html'">
+                            <div class="subject-icon" style="background: var(--science-color); color: white;"><i
+                                    class="fas fa-flask"></i></div>
+                            <div class="subject-info">
+                                <h3>العلوم</h3>
+                                <p>كن عالماً صغيراً واكتشف أسرار الكون، من أصغر ذرة إلى أكبر مجرة.</p>
+                                <div class="purpose-tag">الهدف: تنمية حب الاستطلاع والمنهج العلمي</div>
+                            </div>
+                        </div>
+                        <div style="border-right: 4.5px solid var(--science-color);">
+                            <h4 style="color: var(--science-color); font-size: 1.5rem; margin-bottom: 0.5rem;">الخطوة
+                                الثالثة: الاكتشاف</h4>
+                            <p>الحيوانات، النباتات، والقوى التي تحرك عالمنا الجميل.</p>
+                        </div>
+                    </div>
+
+                    <div class="subject-row">
+                        <div class="subject-card box-lift" data-subject="english"
+                            onclick="window.location.href='english.html'">
+                            <div class="subject-icon" style="background: var(--english-color); color: white;"><i
+                                    class="fas fa-language"></i></div>
+                            <div class="subject-info">
+                                <h3>اللغة الإنجليزية</h3>
+                                <p>افتح نوافذ جديدة على العالم وتواصل مع الجميع بكل ثقة ومرح.</p>
+                                <div class="purpose-tag">الهدف: المفردات الأساسية والتواصل الدولي</div>
+                            </div>
+                        </div>
+                        <div style="border-left: 4.5px solid var(--english-color);">
+                            <h4 style="color: var(--english-color); font-size: 1.5rem; margin-bottom: 0.5rem;">الخطوة
+                                الرابعة: الانفتاح</h4>
+                            <p>تعلم لغة جديدة لتصادق أبطالاً من كل بلاد العالم.</p>
+                        </div>
+                    </div>
+
+                    <div class="subject-row">
+                        <div class="subject-card box-lift" data-subject="islamic"
+                            onclick="window.location.href='islamic.html'">
+                            <div class="subject-icon" style="background: var(--islamic-color); color: white;"><i
+                                    class="fas fa-mosque"></i></div>
+                            <div class="subject-info">
+                                <h3>التربية الإسلامية</h3>
+                                <p>هنا نتعلم الأخلاق الفاضلة، قيم التسامح، والقصص الملهمة من تاريخنا العظيم.</p>
+                                <div class="purpose-tag">الهدف: الأخلاق الحميدة والقيم الروحية</div>
+                            </div>
+                        </div>
+                        <div style="border-right: 4.5px solid var(--islamic-color);">
+                            <h4 style="color: var(--islamic-color); font-size: 1.5rem; margin-bottom: 0.5rem;">الخطوة
+                                الخامسة: الأخلاق</h4>
+                            <p>ابنِ شخصيتك القوية والقائمة على حب الخير للجميع.</p>
+                        </div>
+                    </div>
+
+                    <div class="subject-row">
+                        <div class="subject-card box-lift" data-subject="social"
+                            onclick="window.location.href='social.html'">
+                            <div class="subject-icon" style="background: var(--social-color); color: white;"><i
+                                    class="fas fa-globe-africa"></i></div>
+                            <div class="subject-info">
+                                <h3>الدراسات الاجتماعية</h3>
+                                <p>تعرف على عظمة وطنك، تاريخ أجدادك، وجمال الجغرافيا من حولك.</p>
+                                <div class="purpose-tag">الهدف: الانتماء الوطني والوعي المجتمعي</div>
+                            </div>
+                        </div>
+                        <div style="border-left: 4.5px solid var(--social-color);">
+                            <h4 style="color: var(--social-color); font-size: 1.5rem; margin-bottom: 0.5rem;">الخطوة
+                                السادسة: الوطن</h4>
+                            <p>اعرف تاريخك وجغرافية وطنك الغالي لتساهم في بنائه.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer"
+            style="padding: 6rem 5% 3rem; background: #fff; border-top: 1px solid #eee; margin-top: 5rem; position: relative; overflow: hidden;">
+            <div class="footer-decoration"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));">
+            </div>
+
+            <div class="footer-content"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; margin-bottom: 4rem; direction: rtl; text-align: right; position: relative; z-index: 2;">
+
+                <div class="footer-brand">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div class="organic-frame"
+                            style="width: 60px; height: 60px; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 style="color: var(--primary); margin: 0; font-size: 2.2rem; font-weight: 900;">أكاديمية إياد
+                        </h3>
+                    </div>
+                    <p style="color: #666; font-size: 1.2rem; line-height: 1.8; max-width: 400px;">بوابة إياد السحرية
+                        للتعلم والمرح. حيث تتحول الأحلام إلى مهارات واللعب إلى تفوق.</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <a href="#" class="box-lift"
+                            style="width: 45px; height: 45px; border-radius: 12px; background: #f0f7ff; color: #007bff; display: flex; align-items: center; justify-content: center; text-decoration: none;"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="box-lift"
+                            style="width: 45px; height: 45px; border-radius: 12px; background: #fff0f0; color: #ff0000; display: flex; align-items: center; justify-content: center; text-decoration: none;"><i
+                                class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-nav-groups" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <h4
+                            style="margin-bottom: 2rem; font-size: 1.3rem; color: #333; position: relative; padding-right: 1.5rem;">
+                            <span
+                                style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 8px; height: 8px; background: var(--accent); border-radius: 50%;"></span>
+                            استكشف
+                        </h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 1.2rem;"><a href="index.html" class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">الرئيسية</a></li>
+                            <li style="margin-bottom: 1.2rem;"><a href="subjects.html" class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">المواد الدراسية</a>
+                            </li>
+                            <li style="margin-bottom: 1.2rem;"><a href="games.html" class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">مدينة الألعاب</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4
+                            style="margin-bottom: 2rem; font-size: 1.3rem; color: #333; position: relative; padding-right: 1.5rem;">
+                            <span
+                                style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 8px; height: 8px; background: var(--secondary); border-radius: 50%;"></span>
+                            الإنجازات
+                        </h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 1.2rem;"><a href="achievements.html"
+                                    class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">قاعة الأبطال</a></li>
+                            <li style="margin-bottom: 1.2rem;"><a href="shop.html" class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">متجر الكنوز</a></li>
+                            <li style="margin-bottom: 1.2rem;"><a href="profile.html" class="interactive-footer-link"
+                                    style="color: #555; text-decoration: none; font-weight: 600;">ملف البطل</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="developer-showcase">
+                    <div class="developer-card-premium"
+                        style="background: #f8fbff; border-radius: 40px; padding: 2.5rem; border: 2px solid #eef5ff; box-shadow: 0 20px 50px rgba(0, 123, 255, 0.05); position: relative;">
+                        <div style="position: absolute; top: -30px; left: 50%; transform: translateX(-50%);">
+                            <img src="assets/img/abdullah.jpg" class="developer-portrait organic-frame"
+                                style="width: 100px; height: 100px; border: 5px solid white; box-shadow: 0 10px 25px rgba(0,0,0,0.1);"
+                                alt="عبد الله مصطفى">
+                        </div>
+                        <div style="margin-top: 60px; text-align: center;">
+                            <p class="dedication-text"
+                                style="color: #888; font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 700;">المصمم
+                                والمطور للموقع بالكامل</p>
+                            <h4 class="developer-name" style="font-size: 1.8rem; margin-bottom: 1rem;">عبد الله مصطفى
+                            </h4>
+                            <div style="display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap;">
+                                <a href="https://wa.me/201063006506" class="box-lift"
+                                    style="display: flex; align-items: center; gap: 0.5rem; background: #25D366; color: white; padding: 8px 15px; border-radius: 12px; text-decoration: none; font-size: 0.9rem; font-weight: 700;">
+                                    <i class="fab fa-whatsapp"></i> تواصل معي
+                                </a>
+                                <a href="#" class="box-lift"
+                                    style="display: flex; align-items: center; gap: 0.5rem; background: #fff; color: #555; padding: 8px 15px; border-radius: 12px; text-decoration: none; font-size: 0.9rem; font-weight: 700; border: 1px solid #eee;">
+                                    <i class="fas fa-external-link-alt"></i> أعمالي
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom"
+                style="text-align: center; padding-top: 3rem; border-top: 1px solid #f0f0f0; position: relative; z-index: 2;">
+                <p style="color: #aaa; font-size: 1rem; font-weight: 600;">&copy; ٢٠٢٦ جميع الحقوق محفوظة - البطل إياد
+                    مصطفى صابر ✨</p>
+            </div>
+
+            <div
+                style="position: absolute; bottom: -50px; left: -50px; width: 200px; height: 200px; background: var(--primary); opacity: 0.03; border-radius: 50%;">
+            </div>
+            <div
+                style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: var(--accent); opacity: 0.03; border-radius: 50%;">
+            </div>
+        </footer>
+    </div>
+
+    <div id="game-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div id="game-container"></div>
+        </div>
+    </div>
+
+    <div id="notification-container"></div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/arabic-games.js"></script>
+    <script src="js/islamic-games.js"></script>
+    <script src="js/social-games.js"></script>
+    <script src="js/math-games.js"></script>
+    <script src="js/science-games.js"></script>
+    <script src="js/english-games.js"></script>
+    <script src="js/sprint-games.js"></script>
+    <script src="js/discovery-games.js"></script>
+    <script src="js/extra-games.js"></script>
+    <script src="js/creative-games.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/encouragement-games.js"></script>
+    <script src="js/innovation-games.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

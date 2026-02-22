@@ -1,0 +1,236 @@
+{
+    "badges": [
+        {
+            "id": "starter",
+            "name": "بداية الرحلة",
+            "description": "سجلت دخولك لأول مرة",
+            "icon": "fas fa-star",
+            "color": "#f1c40f",
+            "condition": "auto"
+        },
+        {
+            "id": "scholar",
+            "name": "الباحث الصغير",
+            "description": "أكملت ٥ دروس تعليمية",
+            "icon": "fas fa-book-reader",
+            "color": "#3498db",
+            "condition": "lessons-5"
+        },
+        {
+            "id": "champion",
+            "name": "عشرة على عشرة",
+            "description": "وصلت للمستوى ٥ في الأكاديمية",
+            "icon": "fas fa-trophy",
+            "color": "#e74c3c",
+            "condition": "level-5"
+        },
+        {
+            "id": "expert",
+            "name": "الخبير المتميز",
+            "description": "جمعت أكثر من ٥٠٠ نقطة",
+            "icon": "fas fa-medal",
+            "color": "#9b59b6",
+            "condition": "points-500"
+        },
+        {
+            "id": "math-1",
+            "name": "التاجر الصغير",
+            "description": "أكملت المستوى الأول في متجر الأرقام",
+            "icon": "fas fa-shopping-basket",
+            "color": "#e67e22",
+            "condition": "level-math-1"
+        },
+        {
+            "id": "math-5",
+            "name": "عبقري الحساب",
+            "description": "وصلت للمستوى ٥ في متجر الأرقام",
+            "icon": "fas fa-calculator",
+            "color": "#d35400",
+            "condition": "level-math-5"
+        },
+        {
+            "id": "math-master",
+            "name": "بروفيسور الرياضيات",
+            "description": "أنهيت جميع مستويات متجر الأرقام",
+            "icon": "fas fa-graduate-cap",
+            "color": "#c0392b",
+            "condition": "level-math-13"
+        },
+        {
+            "id": "ar-5",
+            "name": "صياد الحروف",
+            "description": "أكملت ٥ مستويات في صيد الكلمات",
+            "icon": "fas fa-fish",
+            "color": "#1abc9c",
+            "condition": "level-ar-5"
+        },
+        {
+            "id": "ar-master",
+            "name": "أمير البيان",
+            "description": "تجاوزت جميع تحديات اللغة العربية",
+            "icon": "fas fa-pen-nib",
+            "color": "#16a085",
+            "condition": "level-ar-13"
+        },
+        {
+            "id": "en-5",
+            "name": "English Explorer",
+            "description": "Reached level 5 in English Memory game",
+            "icon": "fas fa-compass",
+            "color": "#3498db",
+            "condition": "level-en-5"
+        },
+        {
+            "id": "en-master",
+            "name": "English Master",
+            "description": "Mastered all English memory challenges",
+            "icon": "fas fa-crown",
+            "color": "#2980b9",
+            "condition": "level-en-15"
+        },
+        {
+            "id": "science-1",
+            "name": "مكتشف الطبيعة",
+            "description": "أكملت تحدي تصنيف الحيوانات",
+            "icon": "fas fa-leaf",
+            "color": "#2ecc71",
+            "condition": "score-science-100"
+        },
+        {
+            "id": "science-expert",
+            "name": "عالم الأكاديمية",
+            "description": "حققت درجة عالية في اختبارات العلوم",
+            "icon": "fas fa-flask",
+            "color": "#27ae60",
+            "condition": "score-science-250"
+        },
+        {
+            "id": "science-master",
+            "name": "كبير العلماء",
+            "description": "أنهيت جميع مختبرات العلوم بنجاح",
+            "icon": "fas fa-microscope",
+            "color": "#1e824c",
+            "condition": "science-master"
+        },
+        {
+            "id": "islamic-master",
+            "name": "الحافظ الذكي",
+            "description": "أنهيت رحلة التاريخ الإسلامي",
+            "icon": "fas fa-mosque",
+            "color": "#f39c12",
+            "condition": "islamic-complete"
+        },
+        {
+            "id": "math-maze-master",
+            "name": "ملك المتاهة",
+            "description": "حللت جميع ألغاز متاهة الرياضيات",
+            "icon": "fas fa-route",
+            "color": "#d35400",
+            "condition": "math-maze-complete"
+        },
+        {
+            "id": "shape-hunter-master",
+            "name": "صائد الأشكال",
+            "description": "جمعت كل الأشكال المطلوبة",
+            "icon": "fas fa-shapes",
+            "color": "#2980b9",
+            "condition": "shape-hunter-complete"
+        },
+        {
+            "id": "rhyme-master",
+            "name": "شاعر المستقبل",
+            "description": "أتقنت جميع القوافي الإنجليزية",
+            "icon": "fas fa-music",
+            "color": "#8e44ad",
+            "condition": "rhyme-time-complete"
+        },
+        {
+            "id": "sentence-master",
+            "name": "مهندس الجمل",
+            "description": "بنيت أطول قطار جمل صحيح",
+            "icon": "fas fa-train",
+            "color": "#2c3e50",
+            "condition": "sentence-train-complete"
+        },
+        {
+            "id": "weather-master",
+            "name": "خبير الأرصاد",
+            "description": "عرفت الملابس المناسبة لكل طقس",
+            "icon": "fas fa-cloud-sun",
+            "color": "#3498db",
+            "condition": "weather-complete"
+        },
+        {
+            "id": "food-chain-master",
+            "name": "حارس البيئة",
+            "description": "أكملت سلاسل الغذاء بنجاح",
+            "icon": "fas fa-link",
+            "color": "#27ae60",
+            "condition": "food-chain-complete"
+        },
+        {
+            "id": "word-builder-master",
+            "name": "باني الكلمات",
+            "description": "ركبت جميع الكلمات العربية بشكل صحيح",
+            "icon": "fas fa-cubes",
+            "color": "#e67e22",
+            "condition": "word-builder-complete"
+        },
+        {
+            "id": "sun-moon-master",
+            "name": "الشمس والقمر",
+            "description": "ميزت بين اللام الشمسية والقمرية ببراعة",
+            "icon": "fas fa-sun",
+            "color": "#f1c40f",
+            "condition": "sun-moon-complete"
+        },
+        {
+            "id": "streak-3",
+            "name": "شعلة الحماس",
+            "description": "لعبت لمدة 3 أيام متتالية!",
+            "icon": "fas fa-fire",
+            "color": "#e25822",
+            "condition": "auto"
+        },
+        {
+            "id": "streak-7",
+            "name": "نجم الأسبوع",
+            "description": "لعبت أسبوعاً كاملاً دون انقطاع!",
+            "icon": "fas fa-calendar-check",
+            "color": "#8e44ad",
+            "condition": "auto"
+        },
+        {
+            "id": "rocket-pilot",
+            "name": "قائد الصاروخ",
+            "description": "وصلت للقمر في لعبة الرياضيات",
+            "icon": "fas fa-rocket",
+            "color": "#c0392b",
+            "condition": "math-rocket-complete"
+        },
+        {
+            "id": "word-finder",
+            "name": "المحقق اللغوي",
+            "description": "وجدت جميع الكلمات المخفية",
+            "icon": "fas fa-search",
+            "color": "#2980b9",
+            "condition": "word-search-complete"
+        },
+        {
+            "id": "story-teller",
+            "name": "الحكواتي",
+            "description": "رتبت القصص بشكل صحيح",
+            "icon": "fas fa-book-open",
+            "color": "#d35400",
+            "condition": "story-puzzle-complete"
+        },
+        {
+            "id": "planet-explorer",
+            "name": "مستكشف الفضاء",
+            "description": "زرت جميع الكواكب وجمعت العينات",
+            "icon": "fas fa-user-astronaut",
+            "color": "#34495e",
+            "condition": "planet-explorer-complete"
+        }
+    ]
+}
